@@ -1,0 +1,310 @@
+name: tavern-oracles
+priority: 0
+license: MIT
+description: Universal, era-agnostic Action, Theme, and Descriptor sparks, Event Focus, Scene Adjustments, and 4W Scene Seeds for any setting or genre.
+tables:
+  action_pair:
+    description: Roll 2 distinct Action verbs for open-ended motive or action sparks.
+    pair: true
+    combine: [action_spark, action_spark]
+
+  meaning_pair:
+    description: Roll 1 Action verb + 1 Theme noun for dramatic motive or subtext sparks.
+    combine: [action_spark, theme_spark]
+
+  description_pair:
+    description: Roll 2 distinct Descriptor adjectives for mood, object, or setting texture.
+    pair: true
+    combine: [descriptor_spark, descriptor_spark]
+
+  action_description_pair:
+    description: Roll 1 Action verb + 1 Descriptor adjective.
+    combine: [action_spark, descriptor_spark]
+
+  4w_scene_seed:
+    description: Quick Who + What + How scene seed across any era or genre.
+    combine: [4w_figure, action_spark, theme_spark, descriptor_spark]
+
+  event_focus:
+    description: Universal Random Event target table (weighted).
+    entries:
+      - { weight: 22, value: "NPC Initiative — an active character makes an unprompted move or decision" }
+      - { weight: 14, value: "Immediate Surroundings — something shifts right here in the current setting" }
+      - { weight: 12, value: "Setback for PC — a snag, mistimed arrival, or complication hits the PC" }
+      - { weight: 10, value: "Thread Advances — an open plot or relationship thread moves forward" }
+      - { weight: 9, value: "Thread Complicates — an open thread hits resistance, a delay, or a twist" }
+      - { weight: 8, value: "Opening for PC — an unexpected stroke of luck, clue, or advantage appears" }
+      - { weight: 7, value: "New Arrival — a stranger, acquaintance, or unexpected figure enters the scene" }
+      - { weight: 6, value: "NPC Trouble — an NPC faces a sudden problem, mood shift, or pressure" }
+      - { weight: 6, value: "Distant Ripple — news, a messenger, or fallout arrives from elsewhere" }
+      - { weight: 6, value: "Ambiguous Sign — a curious detail or mixed signal open to interpretation" }
+
+  scene_adjustment:
+    description: How an Altered scene differs from the expected setup.
+    entries:
+      - { weight: 2, value: "Someone unexpected is already present" }
+      - { weight: 2, value: "Someone expected is missing or delayed" }
+      - { weight: 2, value: "A notable object, mess, or clue is out in the open" }
+      - { weight: 2, value: "Something needed is missing, barred, or damaged" }
+      - { weight: 2, value: "The mood or stakes here are sharper than anticipated" }
+      - { weight: 2, value: "Time or privacy is much tighter than planned" }
+      - { weight: 2, value: "Combine two adjustments" }
+
+  4w_figure:
+    description: Era-agnostic archetype or figure role for 4W scene seeds.
+    entries:
+      - Ally
+      - Artisan
+      - Authority
+      - Courier
+      - Elder
+      - Envoy
+      - Guard
+      - Guest
+      - Healer
+      - Host
+      - Informant
+      - Keeper
+      - Kin
+      - Local
+      - Merchant
+      - Outsider
+      - Patron
+      - Rival
+      - Scholar
+      - Scout
+      - Servant
+      - Stranger
+      - Traveler
+      - Witness
+
+  action_spark:
+    description: Universal era-agnostic Action verbs (72).
+    pair: true
+    entries:
+      - Abandon
+      - Accuse
+      - Admit
+      - Allure
+      - Alter
+      - Ambush
+      - Assist
+      - Avoid
+      - Bargain
+      - Betray
+      - Bluff
+      - Borrow
+      - Break
+      - Bribe
+      - Capture
+      - Celebrate
+      - Challenge
+      - Claim
+      - Comfort
+      - Conceal
+      - Confess
+      - Confront
+      - Connect
+      - Corner
+      - Cover
+      - Deceive
+      - Defend
+      - Deflect
+      - Delay
+      - Demand
+      - Deny
+      - Depart
+      - Discover
+      - Distract
+      - Divide
+      - Doubt
+      - Endure
+      - Escalate
+      - Escape
+      - Expose
+      - Flatter
+      - Follow
+      - Forgive
+      - Gather
+      - Guard
+      - Hesitate
+      - Hide
+      - Hunt
+      - Imitate
+      - Impress
+      - Interrupt
+      - Invite
+      - Linger
+      - Mislead
+      - Mistrust
+      - Neglect
+      - Notice
+      - Offer
+      - Overhear
+      - Persuade
+      - Postpone
+      - Press
+      - Promise
+      - Provoke
+      - Pursue
+      - Question
+      - Refuse
+      - Release
+      - Repair
+      - Rescue
+      - Reveal
+      - Risk
+
+  theme_spark:
+    description: Universal era-agnostic Theme & Subject nouns (72).
+    pair: true
+    entries:
+      - Agreement
+      - Alibi
+      - Alliance
+      - Ambition
+      - Apology
+      - Arrival
+      - Authority
+      - Bargain
+      - Bloodline
+      - Border
+      - Boundary
+      - Burden
+      - Calling
+      - Captive
+      - Choice
+      - Comfort
+      - Custom
+      - Danger
+      - Debt
+      - Departure
+      - Desire
+      - Disguise
+      - Distance
+      - Duty
+      - Enemy
+      - Envoy
+      - Escape
+      - Evidence
+      - Exile
+      - Favor
+      - Fear
+      - Feast
+      - Fortune
+      - Friend
+      - Grudge
+      - Guest
+      - Guilt
+      - Habit
+      - Haven
+      - Heirloom
+      - History
+      - Home
+      - Honor
+      - Hunger
+      - Keepsake
+      - Kin
+      - Law
+      - Legacy
+      - Leverage
+      - Lie
+      - Loyalty
+      - Luck
+      - Memory
+      - Mercy
+      - Message
+      - Mistake
+      - Oath
+      - Omen
+      - Opportunity
+      - Outsider
+      - Passage
+      - Past
+      - Price
+      - Pride
+      - Promise
+      - Refuge
+      - Regret
+      - Reputation
+      - Rival
+      - Rumor
+      - Secret
+      - Shelter
+
+  descriptor_spark:
+    description: Universal era-agnostic Descriptor & Tone adjectives (72).
+    pair: true
+    entries:
+      - Abrupt
+      - Ancient
+      - Awkward
+      - Belated
+      - Bitter
+      - Bleak
+      - Blunt
+      - Bold
+      - Bright
+      - Brittle
+      - Calm
+      - Careless
+      - Cluttered
+      - Cold
+      - Costly
+      - Cozy
+      - Cramped
+      - Crisp
+      - Crowded
+      - Curious
+      - Damaged
+      - Dark
+      - Delicate
+      - Dim
+      - Direct
+      - Distant
+      - Dry
+      - Eager
+      - Empty
+      - Faded
+      - Familiar
+      - Fierce
+      - Formal
+      - Fragile
+      - Fresh
+      - Grim
+      - Guarded
+      - Harsh
+      - Heavy
+      - Hesitant
+      - Hollow
+      - Honest
+      - Humble
+      - Hurried
+      - Hushed
+      - Impatient
+      - Intimate
+      - Lavish
+      - Lonely
+      - Loud
+      - Messy
+      - Mild
+      - Muted
+      - Nervous
+      - Orderly
+      - Playful
+      - Private
+      - Quiet
+      - Raw
+      - Reckless
+      - Refined
+      - Restless
+      - Rough
+      - Scarred
+      - Sharp
+      - Shabby
+      - Slow
+      - Soft
+      - Sparse
+      - Stale
+      - Tense
+      - Warm

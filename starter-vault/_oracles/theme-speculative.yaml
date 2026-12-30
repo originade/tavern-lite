@@ -1,0 +1,130 @@
+name: theme-speculative
+label: Magic, Tech & Factions
+bundle: true
+default_enabled: false
+priority: 0
+license: MIT
+description: Separate Fantasy arcane omens, Sci-Fi tech anomalies, and large-scale Faction moves (2-word sparks).
+tables:
+  arcane_omen:
+    description: Fantasy magic, omens, curses, and ancient mysteries (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Altar
+      - Alchemy
+      - Astral
+      - Blight
+      - Blood-Oath
+      - Charm
+      - Circle
+      - Conjuration
+      - Covenant
+      - Curse
+      - Divination
+      - Effigy
+      - Enchantment
+      - Familiar
+      - Glyph
+      - Grimoire
+      - Halo
+      - Hex
+      - Illusion
+      - Incantation
+      - Leyline
+      - Mirage
+      - Monolith
+      - Necromancy
+      - Obelisk
+      - Pact
+      - Phantasm
+      - Potion
+      - Prophecy
+      - Relic
+      - Ritual
+      - Rune
+      - Sanctum
+      - Sigil
+      - Ward
+      - Wyrd
+
+  tech_anomaly:
+    description: Sci-Fi systems, salvage, and high-tech hazards (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Airlock
+      - Android
+      - Augmentation
+      - Beacon
+      - Bio-Scan
+      - Bulkhead
+      - Cipher
+      - Clone
+      - Conduit
+      - Containment
+      - Coolant
+      - Cryo-Pod
+      - Cybernetic
+      - Data-Core
+      - Derelict
+      - Drone
+      - Exo-Rig
+      - Forcefield
+      - Graviton
+      - Hologram
+      - Hull-Breach
+      - Implant
+      - Jammer
+      - Mech
+      - Nanite
+      - Neural-Link
+      - Orbital
+      - Plasma
+      - Probe
+      - Reactor
+      - Relay
+      - Sensor-Ghost
+      - Shuttle
+      - Stasis
+      - Telemetry
+      - Thruster
+
+  faction_move:
+    description: Guild, house, crew, or corporation maneuvers (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Alliance
+      - Audit
+      - Blockade
+      - Bounty
+      - Boycott
+      - Conscription
+      - Coup
+      - Cover-Up
+      - Crackdown
+      - Defection
+      - Embargo
+      - Espionage
+      - Exile
+      - Extortion
+      - Framing
+      - Heist
+      - Infiltration
+      - Inspection
+      - Interdict
+      - Leak
+      - Lockdown
+      - Mutiny
+      - Parley
+      - Patrol
+      - Poaching
+      - Propaganda
+      - Purge
+      - Quarantine
+      - Raid
+      - Ransom
+      - Recruitment
+      - Sabotage
+      - Sanction
+      - Siege
+      - Smuggling
+      - Ultimatum

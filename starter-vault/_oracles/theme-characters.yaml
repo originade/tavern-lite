@@ -1,0 +1,130 @@
+name: theme-characters
+label: Characters & Motives
+bundle: true
+default_enabled: true
+priority: 0
+license: MIT
+description: Universal character demeanor, inner drives, and conversational angles (2-word sparks, any era).
+tables:
+  character_demeanor:
+    description: Observable bearing, temperament, or mood (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Affable
+      - Brooding
+      - Calculating
+      - Candid
+      - Charming
+      - Cynical
+      - Defensive
+      - Distracted
+      - Dry
+      - Earnest
+      - Evasive
+      - Fastidious
+      - Flippant
+      - Generous
+      - Grim
+      - Guarded
+      - Haughty
+      - Impulsive
+      - Intense
+      - Irritable
+      - Measured
+      - Nosy
+      - Observant
+      - Patient
+      - Petty
+      - Poised
+      - Pragmatic
+      - Proud
+      - Restless
+      - Ruthless
+      - Secretive
+      - Sentimental
+      - Skeptical
+      - Soft-Spoken
+      - Stubborn
+      - Weary
+
+  character_motive:
+    description: Core human drives and immediate wants (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Ambition
+      - Approval
+      - Belonging
+      - Clemency
+      - Comfort
+      - Control
+      - Curiosity
+      - Duty
+      - Escape
+      - Excitement
+      - Fairness
+      - Favor
+      - Forgiveness
+      - Freedom
+      - Glory
+      - Greed
+      - Guilt
+      - Honor
+      - Innocence
+      - Justice
+      - Leverage
+      - Loyalty
+      - Mercy
+      - Order
+      - Peace
+      - Power
+      - Pride
+      - Privacy
+      - Protection
+      - Redemption
+      - Relief
+      - Reputation
+      - Revenge
+      - Safety
+      - Survival
+      - Wealth
+
+  dialogue_move:
+    description: Conversational tactics and subtext (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Accusation
+      - Admission
+      - Advice
+      - Apology
+      - Banter
+      - Bargain
+      - Bluff
+      - Boast
+      - Challenge
+      - Complaint
+      - Confession
+      - Deflection
+      - Demand
+      - Excuse
+      - Favor
+      - Flattery
+      - Gossip
+      - Grudge
+      - Hint
+      - Invitation
+      - Jest
+      - Lie
+      - Memory
+      - Misdirection
+      - Oath
+      - Offer
+      - Plea
+      - Probe
+      - Promise
+      - Riddle
+      - Rumor
+      - Secret
+      - Stall
+      - Taunt
+      - Threat
+      - Warning

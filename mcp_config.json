@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "tavern-lite": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--no-project",
+        "--python",
+        ">=3.11",
+        "--with",
+        "mcp>=1.6.0",
+        "--with",
+        "pyyaml>=6.0.2",
+        "${PLUGIN_ROOT}/server.py",
+        "--data-dir",
+        "${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

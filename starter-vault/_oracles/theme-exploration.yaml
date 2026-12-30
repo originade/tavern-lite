@@ -1,0 +1,130 @@
+name: theme-exploration
+label: Wilderness & High Seas
+bundle: true
+default_enabled: false
+priority: 0
+license: MIT
+description: Overland terrain, coastal & maritime landmarks, camps/ports, and travel snags (2-word sparks).
+tables:
+  landmark_terrain:
+    description: Overland, coastal, and maritime geography (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Archway
+      - Bay
+      - Bluff
+      - Bridge
+      - Canyon
+      - Cavern
+      - Channel
+      - Clearing
+      - Cliffside
+      - Cove
+      - Crossing
+      - Dock
+      - Dune
+      - Ford
+      - Forest-Edge
+      - Gorge
+      - Harbor
+      - Headland
+      - Marsh
+      - Mooring
+      - Oasis
+      - Overlook
+      - Pass
+      - Pier
+      - Quarry
+      - Rapids
+      - Reef
+      - Ridge
+      - Riverbank
+      - Ruins
+      - Sandbar
+      - Seawall
+      - Shoal
+      - Strait
+      - Thicket
+      - Watchtower
+
+  waystation_detail:
+    description: Camp, port, inn-yard, and settlement features (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Anchor-Chain
+      - Awning
+      - Barrel-Stack
+      - Beacon-Fire
+      - Bell-Post
+      - Brazier
+      - Cellar-Door
+      - Cistern
+      - Courtyard
+      - Crate-Pile
+      - Ferry-Landing
+      - Forge-Glow
+      - Fountain
+      - Gatehouse
+      - Granary
+      - Guild-Sign
+      - Hearth
+      - Hitching-Post
+      - Inn-Yard
+      - Jetty
+      - Kennel
+      - Lantern-Hook
+      - Lookout-Post
+      - Market-Stall
+      - Milepost
+      - Mooring-Ring
+      - Pillory
+      - Porch
+      - Rope-Walk
+      - Shrine
+      - Smokehouse
+      - Stairwell
+      - Storehouse
+      - Tavern-Sign
+      - Watch-Bell
+      - Well
+
+  travel_snag:
+    description: Expedition, voyage, and road complications without modern tech assumptions (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Adverse-Wind
+      - Blocked-Route
+      - Broken-Gear
+      - Calm-Doldrums
+      - Collapsed-Span
+      - Cross-Current
+      - Damaged-Transport
+      - Dense-Fog
+      - Disputed-Toll
+      - False-Landmark
+      - Flash-Flood
+      - Foul-Water
+      - Foul-Weather
+      - Heavy-Squall
+      - Hidden-Reef
+      - High-Tide
+      - Hostile-Patrol
+      - Illness
+      - Injured-Companion
+      - Leak
+      - Lost-Bearing
+      - Low-Rations
+      - Mudslide
+      - Quarantine
+      - Rockfall
+      - Shifting-Ground
+      - Spoiled-Stores
+      - Stowaway
+      - Stray-Beast
+      - Sudden-Freeze
+      - Surging-Water
+      - Thief-in-Camp
+      - Treacherous-Footing
+      - Uncharted-Detour
+      - Unruly-Crew
+      - Wrong-Turn

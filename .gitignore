@@ -1,0 +1,23 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local SQLite / temporary artifacts
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.pytest_cache/
+uv.lock
+
+# Dynamically enabled add-on agents
+agents/tavern-texter.md

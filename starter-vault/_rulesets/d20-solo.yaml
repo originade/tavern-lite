@@ -1,0 +1,22 @@
+name: d20-solo
+display_name: d20 Solo RPG
+description: Classic 1d20 + modifier vs DC check resolution with advantage/disadvantage, HP, resources, and conditions.
+dice_formula: 1d20
+advantage_formula: 2d20kh1
+disadvantage_formula: 2d20kl1
+default_dc: 12
+crit_success_nat: 20
+crit_fail_nat: 1
+default_stats:
+  str: 0
+  dex: 1
+  con: 1
+  int: 1
+  wis: 0
+  cha: 2
+default_tracks:
+  hp: { current: 16, max: 16 }
+  focus: { current: 3, max: 3 }
+procedures:
+  - Roll `1d20 + stat + modifier` against DC (default 12).
+  - Natural 20 = Critical Success; Natural 1 = Critical Failure.

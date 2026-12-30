@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e07a3f"/>
+      <stop offset="100%" stop-color="#b5456d"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fff4d6"/>
+      <stop offset="100%" stop-color="#ffd180"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="104" height="104" rx="24" fill="url(#bg)"/>
+  <!-- Open storybook pages -->
+  <path d="M32 76 C32 69 44 65 64 71 C84 65 96 69 96 76 L96 90 C84 85 73 86 64 91 C55 86 44 85 32 90 Z" fill="#ffffff" fill-opacity="0.95"/>
+  <path d="M64 71 L64 91" stroke="#c85a53" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Warm lantern spark / story star above the pages -->
+  <path d="M64 31 L69 48 L84 52 L69 56 L64 66 L59 56 L44 52 L59 48 Z" fill="url(#glow)"/>
+  <circle cx="84" cy="39" r="3" fill="#fff4d6" fill-opacity="0.85"/>
+  <circle cx="43" cy="41" r="2.2" fill="#fff4d6" fill-opacity="0.75"/>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "name": "tavern-lite",
+  "displayName": "Tavern-Lite",
+  "version": "0.3.0",
+  "description": "Modular roleplay & solo-RPG engine for Antigravity: Markdown lorebooks with keyword triggers and FTS5 search, SillyTavern .png/.json card importer, 1-call cached Narrator subagent, shareable Craft & Oracle Packs, optional rulesets/sheets, and an interactive Side Pane HUD.",
+  "author": {
+    "name": "originade",
+    "url": "https://github.com/originade"
+  },
+  "homepage": "https://github.com/originade/tavern-lite",
+  "repository": "https://github.com/originade/tavern-lite",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Start a new roleplay story and open the Tavern-Lite HUD",
+    "Import a SillyTavern character card (.png or .json) into a playable scenario",
+    "Create custom setting-tailored oracle tables or a prose style for my story"
+  ]
+}

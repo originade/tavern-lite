@@ -1,0 +1,18 @@
+{
+  "tavern-narrator-1call": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "uv run --quiet --no-project python hooks/narrator_pre_invocation.py",
+        "timeout": 8
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "uv run --quiet --no-project python hooks/narrator_post_invocation.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,599 @@
+<body>
+<div class="shell">
+  <!-- Row 1: Compact App Bar -->
+  <header class="topbar">
+    <span class="brand-dot" title="Tavern-Lite">T</span>
+    <select id="scenarioSelect" class="scenario-select" title="Active scenario"></select>
+    <button type="button" id="btnBindChat" class="btn btn-xs btn-ghost chat-pin-btn" title="Assign this chat to the active story" style="display:none;">📌</button>
+    <div class="hud-menu-wrap">
+      <button id="btnNewScenario" class="btn btn-xs" title="New scenario">+</button>
+      <div id="newScenarioPopover" class="solid-popover" style="display:none;left:0;right:auto;width:255px;">
+        <div class="popover-head"><span>New Scenario</span></div>
+        <input id="newScenTitle" class="input-text" placeholder="Scenario title (e.g. Blackwake Brig)..." />
+        <textarea id="newScenPremise" class="input-text" rows="2" placeholder="Optional premise &amp; setting..."></textarea>
+        <div class="dock-row">
+          <select id="newScenPreset" style="flex:1;background:var(--surface-1);border:1px solid var(--border);border-radius:5px;padding:4px 6px;font-size:11px;">
+            <option value="barebones" selected>Barebones (Default)</option>
+            <option value="living-world">Living World (+Clocks/Clerk)</option>
+            <option value="solo-rpg">Solo-RPG (+Oracles/Sheets)</option>
+          </select>
+          <button type="button" id="btnCreateScenQuick" class="btn btn-xs btn-primary">Create</button>
+        </div>
+        <button type="button" id="btnGuidedNewScen" class="popover-menu-btn" style="border-top:1px solid var(--solid-border);padding-top:6px;">✦ Guided Setup in Chat (/new-scenario)</button>
+      </div>
+    </div>
+    <button id="btnRefresh" class="btn btn-xs btn-ghost" title="Reload vault">↻</button>
+    <span class="spacer"></span>
+    <div class="header-tabs drawer-triggers">
+      <button class="tab-btn active" id="tabStory" data-tab="story">Story</button>
+      <button class="tab-btn" id="tabMap" data-tab="map" style="display:none;">Map</button>
+      <button class="nav-pill" data-drawer="lore" title="Cast, Lore &amp; Chronicles">Lore</button>
+      <button id="navSheets" class="nav-pill" data-drawer="sheets" title="Progress Clocks, Calendar &amp; Character Sheets">Clocks</button>
+      <button id="navDirector" class="nav-pill" data-drawer="director" title="Author's Note, Style &amp; Scene Memory">Director <span id="badgeAnchor" class="nav-badge" style="display:none;">0</span></button>
+      <button id="navOracles" class="nav-pill" data-drawer="oracles" title="Fate Checks, Oracles &amp; Dice">Oracles</button>
+      <button type="button" id="btnPhone" class="phone-trigger" style="display:none;" title="In-Game Phone (Contacts, Messages, Bank, Calendar &amp; Feed)">📱 Phone <span id="phoneTriggerBadge" class="phone-trigger-badge" style="display:none;">0</span></button>
+      <button id="navSettings" class="nav-pill nav-pill-icon" data-drawer="settings" title="Settings" aria-label="Settings">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <div class="hud-menu-wrap">
+        <button id="btnSceneMenu" class="btn btn-xs btn-ghost" title="Session, Backdrop &amp; World State">⋯</button>
+        <div id="sceneMenuPopover" class="solid-popover scene-menu-popover" style="display:none;">
+          <div class="popover-head">
+            <span>Session &amp; Scene</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <span style="font-size:10.5px;color:var(--solid-muted);font-weight:600;">Active Transcript</span>
+            <select id="sessionSelect" class="session-select" title="Session transcript"></select>
+          </div>
+          <button id="btnStartSession" class="popover-menu-btn" title="Start a new numbered session">＋ Start New Session</button>
+          <button id="btnOpenDoc" class="popover-menu-btn" title="Open active session .md in editor">📄 Open Session File</button>
+          <button id="btnEndSession" class="popover-menu-btn" title="End session &amp; summarize into chronicle">✓ End Session &amp; Rollover</button>
+          <div style="border-top:1px solid var(--solid-border);margin:2px 0;"></div>
+          <button id="btnExpandBackdrop" class="popover-menu-btn" title="View full scene backdrop" style="display:none;">⤢ View Backdrop</button>
+          <button id="btnToggleBackdrop" class="popover-menu-btn" title="Toggle scene backdrop" style="display:none;">🖼 Hide Backdrop</button>
+          <button id="btnGenBackdrop" class="popover-menu-btn" title="Generate &amp; cache a reusable backdrop for this location" style="display:none;">✨ Backdrop</button>
+          <button id="btnEditWorld" class="popover-menu-btn" title="Edit world clock &amp; location">✎ Edit World State</button>
+          <div id="chaosCtl" class="chaos-ctl" title="Chaos Factor (1–9)" style="justify-content:space-between;padding-top:4px;border-top:1px solid var(--solid-border);">
+            <span style="font-weight:600;color:var(--solid-muted);">Chaos Factor</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;">
+              <button id="btnChaosDown" class="chaos-btn">−</button>
+              <strong id="wsChaos" style="min-width:14px;text-align:center;">5</strong>
+              <button id="btnChaosUp" class="chaos-btn">+</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Row 2: Compact Solid High-Contrast Status Strip -->
+  <div id="sceneBanner" class="scene-banner" style="display:none;">
+    <div class="scene-backdrop-clip">
+      <div id="sceneBackdropImg" class="scene-backdrop-img"></div>
+      <div class="scene-backdrop-scrim"></div>
+    </div>
+    <div class="scene-banner-inner">
+      <div class="scene-status-left">
+        <svg id="analogClock" class="analog-clock" viewBox="0 0 32 32" aria-hidden="true"></svg>
+        <button type="button" id="wsLoc" class="scene-loc" title="Current location">Unknown</button>
+        <span class="scene-meta-sep">·</span>
+        <span id="wsClock" class="scene-meta-txt"></span>
+        <span class="scene-meta-sep" id="wsWeatherSep">·</span>
+        <span id="wsWeather" class="scene-meta-txt"></span>
+      </div>
+      <div class="scene-status-chips">
+        <div id="presentStrip" class="present-strip" style="display:none;"></div>
+        <div id="hereNowStrip" class="here-now-strip" style="display:none;"></div>
+        <div id="needsStrip" class="needs-strip" style="display:none;"></div>
+        <div id="economyStrip" class="economy-strip" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+  <div id="worldEditor" class="world-editor">
+    <input id="weDate" placeholder="Date (YYYY-MM-DD)" />
+    <input id="weDay" placeholder="Day" />
+    <input id="weTime" placeholder="Time (HH:MM)" />
+    <input id="weWeather" placeholder="Weather" />
+    <input id="weLocation" placeholder="Location" />
+    <button id="btnSaveWorld" class="btn btn-sm btn-primary">Save</button>
+  </div>
+
+  <!-- Primary Story Canvas -->
+  <main class="story-main">
+    <div id="storyScroll" class="story-scroll"></div>
+
+    <!-- Compact Bottom Composer -->
+    <div class="dock">
+      <div id="composerBox" style="display:flex;flex-direction:column;gap:6px;">
+        <textarea id="moveInput" rows="2" placeholder="Write your character's move (⌘/Ctrl+Enter to send)..."></textarea>
+        <div id="directTray" class="direct-tray" style="display:none;">
+          <div id="directorChips" class="director-chips" title="1-turn OOC Director chips (auto-clear after Send or Swipe); Text Mode stays on until toggled off">
+            <button type="button" id="btnSmsMode" class="dir-chip sms-toggle" title="Toggle Text-Message Mode: sends your lines as message bubbles and keeps the Narrator in crisp SMS mode">💬 Text Mode</button>
+            <button type="button" class="dir-chip" data-nudge="[recall] Search vault for specific prior-session callbacks before drafting" title="Trigger witness-tagged search_vault recall before drafting">🔍 Recall</button>
+            <button type="button" class="dir-chip" data-nudge="Roll a mid-scene oracle/fate_check and inject a grounded unexpected twist or NPC initiative" title="Force a grounded mid-scene oracle roll / unexpected beat">🎲 Twist</button>
+            <button type="button" class="dir-chip" data-nudge="Ground the moment in concrete sensory atmosphere, lighting, and physical blocking" title="Emphasize sensory atmosphere, lighting &amp; physical blocking">🎬 Atmosphere</button>
+            <button type="button" class="dir-chip" data-nudge="Slow the beat down; linger on subtext, micro-reactions, and tension without rushing ahead" title="Slow pacing and linger on subtext">🐢 Slow Burn</button>
+            <button type="button" class="dir-chip" data-nudge="Have the present NPC take bold, persona-true initiative and move the beat forward decisively" title="Push NPC to take decisive initiative">⚡ Bold NPC</button>
+          </div>
+          <input id="nudgeInput" class="nudge-input" placeholder="1-turn OOC direction (e.g. 'Have Marcus notice the letter; keep it tense')..." />
+        </div>
+        <div class="dock-row">
+          <button type="button" id="btnToggleDirect" class="btn btn-sm btn-ghost direct-toggle-btn" title="Toggle 1-turn OOC Director nudges &amp; Text Mode">✦ Direct <span id="directCountBadge" class="nav-badge" style="display:none;">0</span></button>
+          <span class="spacer"></span>
+          <button id="btnSwipe" class="btn btn-sm" title="Archive &amp; regenerate last Narrator turn">Swipe</button>
+          <button id="btnEndScene" class="btn btn-sm" title="Condense current scene &amp; reset narrator">Scene Break</button>
+          <button id="btnSendTurn" class="btn btn-primary btn-sm">Send</button>
+        </div>
+      </div>
+      <div id="globalNotice" style="display:none;font-size:11.5px;color:var(--muted);">
+        Open Tavern-Lite in a conversation Side Pane to play turns &amp; swipes live. Vault browsing, editing, and oracles work anywhere.
+      </div>
+    </div>
+
+    <!-- Opt-in Life-Sim Hybrid World Map Panel -->
+    <section id="panelMap" class="map-panel" style="display:none;"></section>
+
+    <!-- Scrim for Slide-Over Drawers -->
+    <div id="drawerScrim" class="drawer-scrim"></div>
+
+    <!-- DRAWER 1: CAST & LORE -->
+    <aside id="drawer-lore" class="slide-drawer">
+      <div class="drawer-head">
+        <span class="drawer-title">Cast &amp; Lorebook</span>
+        <div style="display:flex;gap:5px;align-items:center;">
+          <button type="button" id="btnNewCardToggle" class="btn btn-xs btn-primary" title="Create a new Cast, Lore, Thread, or Note card">+ New</button>
+          <button id="btnToggleSecrets" class="btn btn-xs">Secrets: Hidden</button>
+          <button class="btn btn-xs btn-ghost drawer-close">✕</button>
+        </div>
+      </div>
+      <div class="drawer-body">
+        <div id="newCardBox" class="card" style="display:none;background:var(--surface-1);padding:8px 9px;gap:6px;">
+          <div class="card-title" style="font-size:11.5px;">
+            <span>Create Card</span>
+            <button type="button" id="btnNewCardCancel" class="btn btn-xs btn-ghost">✕</button>
+          </div>
+          <div class="dock-row">
+            <select id="newCardKind" style="background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:4px 6px;font-size:11.5px;">
+              <option value="npc">NPC (Cast)</option>
+              <option value="pc">Player Character</option>
+              <option value="location">Location (Lore)</option>
+              <option value="faction">Faction (Lore)</option>
+              <option value="item">Item / Concept</option>
+              <option value="thread">Plot Thread</option>
+              <option value="gm-note">GM Note</option>
+            </select>
+            <input id="newCardTitle" class="nudge-input" placeholder="Name or title..." />
+          </div>
+          <div class="dock-row">
+            <input id="newCardTriggers" class="nudge-input" placeholder="Optional keyword triggers (comma-separated)..." />
+            <button type="button" id="btnNewCardSubmit" class="btn btn-xs btn-primary">Create &amp; Edit</button>
+          </div>
+        </div>
+        <input id="loreSearch" class="input-text" placeholder="Search cast, lore, threads, chronicles..." />
+        <div class="filter-bar" id="loreFilters">
+          <button class="pill-btn active" data-cat="all">All</button>
+          <button class="pill-btn" data-cat="cast">Cast</button>
+          <button class="pill-btn" data-cat="lore">Lore</button>
+          <button class="pill-btn" data-cat="threads">Threads</button>
+          <button class="pill-btn" data-cat="chronicle">Chronicle</button>
+        </div>
+        <div id="loreList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+
+      <!-- Nested Entry Preview / Markdown Editor -->
+      <div id="entryOverlay" class="entry-overlay">
+        <div class="drawer-head">
+          <button id="btnCloseEntry" class="btn btn-xs">← Back</button>
+          <strong id="entryTitle" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;"></strong>
+          <button id="btnGenPortrait" class="btn btn-xs" title="Generate &amp; cache a character portrait" style="display:none;">✨ Portrait</button>
+          <button id="btnOpenEntryFile" class="btn btn-xs btn-ghost" title="Open Markdown file in Antigravity editor">📄</button>
+          <button id="btnPinEntry" class="btn btn-xs" title="Attach card to next message">Pin</button>
+          <button id="btnToggleEditEntry" class="btn btn-xs">Edit</button>
+          <button id="btnSaveEntry" class="btn btn-xs btn-primary" style="display:none;">Save</button>
+          <button id="btnDeleteEntry" class="btn btn-xs btn-ghost" title="Delete this card" style="color:#f87171;">⌫</button>
+        </div>
+        <div id="entryDeleteConfirm" class="confirm-bar" style="display:none;margin:6px 10px 0;">
+          <span>Delete this card permanently?</span>
+          <span class="spacer"></span>
+          <button type="button" id="btnConfirmDeleteEntry" class="btn btn-xs btn-danger">Delete</button>
+          <button type="button" id="btnCancelDeleteEntry" class="btn btn-xs">Cancel</button>
+        </div>
+        <div class="drawer-body">
+          <div id="entryPortraitBox" class="entry-portrait-box" style="display:none;"></div>
+          <div id="entryRelBox" class="entry-rel-box" style="display:none;"></div>
+          <div id="entryMeta" class="lore-meta"></div>
+          <pre id="entryPreview" class="drawer-pre"></pre>
+          <textarea id="entryEditor" class="input-text drawer-editor" style="display:none;"></textarea>
+        </div>
+      </div>
+    </aside>
+
+    <!-- DRAWER 2: SHEETS & CLOCKS -->
+    <aside id="drawer-sheets" class="slide-drawer">
+      <div class="drawer-head">
+        <span id="sheetsDrawerTitle" class="drawer-title">Clocks, Calendar &amp; Sheets</span>
+        <button class="btn btn-xs btn-ghost drawer-close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cardClocks" class="card">
+          <div class="card-title"><span>Progress Clocks</span></div>
+          <div id="clocksList" class="clock-grid"></div>
+          <div class="dock-row">
+            <input id="newClockName" class="nudge-input" placeholder="New clock name..." />
+            <select id="newClockSegs" style="background:var(--surface-1);border:1px solid var(--border);border-radius:5px;padding:3px 6px;font-size:11px;">
+              <option value="4">4 seg</option>
+              <option value="6">6 seg</option>
+              <option value="8">8 seg</option>
+            </select>
+            <button id="btnAddClock" class="btn btn-xs">+ Clock</button>
+          </div>
+        </div>
+
+        <div id="cardCalendar" class="card">
+          <div class="card-title"><span>Upcoming Calendar</span></div>
+          <div id="eventsList" class="tag-list"></div>
+          <div class="dock-row">
+            <input id="newEventInput" class="nudge-input" placeholder="e.g. 2026-05-01 18:00 — Scheduled event" />
+            <button id="btnAddEvent" class="btn btn-xs">+ Add</button>
+          </div>
+        </div>
+
+        <div id="cardSheets" class="card">
+          <div class="card-title"><span>Character Sheets</span></div>
+          <div class="dock-row">
+            <input id="newSheetName" class="nudge-input" placeholder="Character name..." />
+            <select id="newSheetRuleset" style="background:var(--surface-1);border:1px solid var(--border);border-radius:5px;padding:3px 6px;font-size:11px;"></select>
+            <button id="btnCreateSheet" class="btn btn-xs btn-primary">+ Sheet</button>
+          </div>
+          <div id="sheetsList" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- DRAWER 3: DIRECTOR & SCENE MEMORY -->
+    <aside id="drawer-director" class="slide-drawer">
+      <div class="drawer-head">
+        <span id="directorDrawerTitle" class="drawer-title">Director</span>
+        <button class="btn btn-xs btn-ghost drawer-close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="card">
+          <div class="card-title">
+            <span>Author's Note</span>
+            <button id="btnSaveAN" class="btn btn-xs btn-primary">Save Note</button>
+          </div>
+          <textarea id="anInput" class="input-text" rows="4" placeholder="Immediate tone, pacing, and scene focus directives..."></textarea>
+        </div>
+
+        <div id="cardCraftPacks" class="card">
+          <div class="card-title">
+            <span>Style &amp; Craft Packs</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <select id="craftStyleSelect" style="font-size:11px;padding:2px 6px;border-radius:5px;border:1px solid var(--border);background:var(--surface-1);"></select>
+              <button id="btnExportPack" class="btn btn-xs btn-ghost" title="Export active craft modules as .tavernpack.json">Export</button>
+              <button id="btnImportPackToggle" class="btn btn-xs btn-ghost" title="Import a .tavernpack.json Craft Pack">Import</button>
+            </div>
+          </div>
+          <div id="craftPacksList" class="pack-list"></div>
+          <div id="packIoBox" class="pack-io-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <strong id="packIoTitle" style="font-size:11.5px;">Craft Pack JSON</strong>
+              <div style="display:flex;gap:4px;">
+                <input id="packFileInput" type="file" accept=".json,.tavernpack.json" style="display:none;" />
+                <button id="btnPackLoadFile" class="btn btn-xs" style="display:none;">Load File</button>
+                <button id="btnPackCopy" class="btn btn-xs" style="display:none;">Copy</button>
+                <button id="btnPackImportSubmit" class="btn btn-xs btn-primary" style="display:none;">Import Pack</button>
+                <button id="btnPackIoClose" class="btn btn-xs btn-ghost">✕</button>
+              </div>
+            </div>
+            <textarea id="packIoText" class="input-text" rows="5" style="font-family:var(--mono);font-size:10.5px;" placeholder="Paste .tavernpack.json here..."></textarea>
+          </div>
+        </div>
+
+        <div id="cardBackdrops" class="card">
+          <div class="card-title">
+            <span>Visuals &amp; Backdrops</span>
+            <button id="btnDirGenBackdrop" class="btn btn-xs">✨ Generate Current</button>
+          </div>
+          <div id="backdropMeta" style="font-size:11.5px;color:var(--muted);"></div>
+        </div>
+
+        <div class="card">
+          <details id="sceneMemoryDetails" open>
+            <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:12.5px;">
+              <span>📌 Scene Anchors &amp; Session Digests</span>
+              <span id="sceneMemoryBadge" class="chip">Memory</span>
+            </summary>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <div class="card-title" style="font-size:11.5px;">
+                  <span>Live Scene Anchor</span>
+                  <button id="btnClearAnchors" class="btn btn-xs btn-ghost" title="Clear all pinned mid-scene facts">Clear</button>
+                </div>
+                <div id="anchorEditorList" style="display:flex;flex-direction:column;gap:5px;"></div>
+                <div class="dock-row">
+                  <input id="newAnchorInput" class="nudge-input" placeholder="Pin a durable mid-scene fact..." />
+                  <button id="btnAddAnchor" class="btn btn-xs">+ Pin</button>
+                </div>
+              </div>
+
+              <div id="cardDigests" style="display:flex;flex-direction:column;gap:5px;padding-top:8px;border-top:1px solid var(--border);">
+                <div class="card-title" style="font-size:11.5px;"><span>Scene Digests (Session Memory)</span></div>
+                <div id="digestsEditorList" style="display:flex;flex-direction:column;gap:6px;"></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div id="cardClueLedger" class="card">
+          <details id="clueLedgerDetails">
+            <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:12.5px;">
+              <span>🕵️ Cold Clue Ledger (Hidden from Narrator)</span>
+              <span id="clueLedgerCount" class="chip">0 cold</span>
+            </summary>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">
+              Stored in <code>gm-notes/clue-ledger.yaml</code> — never injected into normal turns until a pattern crosses threshold. Remove any clue or adjust thresholds here.
+            </div>
+            <div id="clueLedgerList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
+          </details>
+        </div>
+      </div>
+    </aside>
+
+    <!-- DRAWER 5: SETTINGS -->
+    <aside id="drawer-settings" class="slide-drawer">
+      <div class="drawer-head">
+        <span class="drawer-title">Settings</span>
+        <button class="btn btn-xs btn-ghost drawer-close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cardChatBinding" class="card">
+          <div class="card-title">
+            <span>Chat &amp; Story Link</span>
+            <span id="chatBindStatusBadge" class="chip">Unlinked</span>
+          </div>
+          <div id="chatBindStatusText" style="font-size:11px;color:var(--muted);line-height:1.4;">
+            Assign a chat to this story so opening the Side Pane in that chat automatically switches to it.
+          </div>
+          <div id="chatBindActionsRow" class="dock-row" style="flex-wrap:wrap;">
+            <button type="button" id="btnSettingsBindChat" class="btn btn-xs btn-primary">📌 Assign This Chat to Story</button>
+            <button type="button" id="btnNewStoryChat" class="btn btn-xs" title="Start a new dedicated chat assigned to this story">＋ New Chat for Story</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;margin-top:2px;cursor:pointer;">
+            <input type="checkbox" id="chkAutoRenameChat" checked />
+            <span>Auto-rename chat to active story title</span>
+          </label>
+        </div>
+
+        <div id="cardCastColors" class="card">
+          <div class="card-title">
+            <span>Character Chat Colors</span>
+            <span id="castColorsCount" class="chip">0 cast</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.4;">
+            Click a palette swatch or pick a custom color for each character's spoken dialogue.
+          </div>
+          <div id="castColorsList" class="cast-color-list"></div>
+        </div>
+
+        <div id="cardScenarioModules" class="card">
+          <div class="card-title">
+            <span>Scenario Modules</span>
+            <div id="featurePresetsRow" class="preset-row"></div>
+          </div>
+          <div id="featureChips" class="craft-chips"></div>
+          <div id="lifesimSubWrap" style="display:none;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);">
+            <div class="card-title" style="margin-bottom:6px;">
+              <span style="font-size:11px;color:var(--muted);">Life-Sim Sub-Modules</span>
+              <span id="lifesimSubCount" style="font-size:10.5px;color:var(--muted);"></span>
+            </div>
+            <div id="lifesimSubChips" class="craft-chips"></div>
+          </div>
+          <div class="dock-row" style="margin-top:6px;padding-top:7px;border-top:1px solid var(--border);justify-content:space-between;">
+            <span style="font-size:11px;color:var(--muted);">Title, premise &amp; guardrails</span>
+            <button type="button" id="btnEditScenarioMd" class="btn btn-xs">✎ Edit scenario.md</button>
+          </div>
+        </div>
+
+        <div id="cardAddons" class="card">
+          <details id="addonsDetails">
+            <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:12.5px;">
+              <span>🧩 Optional Add-Ons</span>
+              <span id="addonsBadge" class="chip">0 enabled</span>
+            </summary>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">
+              Optional expansions stay completely unloaded until enabled so your workspace and menus stay clean.
+            </div>
+            <div id="addonsList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
+          </details>
+        </div>
+
+        <div id="cardVaultConfig" class="card">
+          <details id="vaultConfigDetails">
+            <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:12.5px;">
+              <span>📁 Vault Storage &amp; Optional Obsidian</span>
+              <span id="vaultSourceBadge" class="chip">Built-in</span>
+            </summary>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4;">
+              Tavern-Lite works standalone with zero external apps. Point it at a custom folder anytime if you also want to browse or sync your Markdown files in Obsidian, VS Code, or Git.
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+              <code id="vaultActivePath" style="flex:1;font-size:10.5px;padding:4px 6px;background:var(--surface-1);border:1px solid var(--border);border-radius:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></code>
+              <button type="button" id="btnCopyVaultPath" class="btn btn-xs" title="Copy active vault folder path">Copy</button>
+            </div>
+            <div class="dock-row" style="margin-top:6px;">
+              <input id="vaultPathInput" class="nudge-input" placeholder="Custom vault folder (e.g. ~/Documents/My-RP-Vault)..." />
+              <button type="button" id="btnSaveVaultPath" class="btn btn-xs btn-primary">Switch</button>
+              <button type="button" id="btnResetVaultPath" class="btn btn-xs btn-ghost" title="Use default built-in plugin vault">Built-In</button>
+            </div>
+          </details>
+        </div>
+
+        <div id="cardHookMonitor" class="card">
+          <details id="hookMonitorDetails">
+            <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:12.5px;">
+              <span>📊 Diagnostics &amp; Telemetry</span>
+              <span id="hookMonitorBadge" class="chip">Idle</span>
+            </summary>
+            <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;margin-top:8px;cursor:pointer;">
+              <input type="checkbox" id="chkShowTelemetry" />
+              <span>Show token &amp; KV-cache pills on Story turn cards</span>
+            </label>
+            <div id="hookMonitorStats" style="font-size:11px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);"></div>
+            <div id="hookMonitorList" style="display:flex;flex-direction:column;gap:4px;margin-top:8px;font-family:var(--mono);font-size:10.5px;"></div>
+          </details>
+        </div>
+      </div>
+    </aside>
+
+    <!-- DRAWER 4: ORACLES & DICE -->
+    <aside id="drawer-oracles" class="slide-drawer">
+      <div class="drawer-head">
+        <span class="drawer-title">Oracles &amp; Dice</span>
+        <button class="btn btn-xs btn-ghost drawer-close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="pendingSceneBanner" class="card" style="display:none;border-color:var(--accent);"></div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Fate Check</span>
+            <button id="btnSceneCheck" class="btn btn-xs">Scene Check (1d10)</button>
+          </div>
+          <input id="fateQuestion" class="input-text" placeholder="Yes/No question (e.g. Does anyone notice us?)" />
+          <div class="dock-row">
+            <select id="fateLikelihood" style="flex:1;background:var(--surface-1);border:1px solid var(--border);border-radius:5px;padding:4px 6px;font-size:11.5px;">
+              <option value="impossible">Impossible</option>
+              <option value="nearly_impossible">Nearly Impossible</option>
+              <option value="very_unlikely">Very Unlikely</option>
+              <option value="unlikely">Unlikely</option>
+              <option value="fifty_fifty" selected>50 / 50</option>
+              <option value="likely">Likely</option>
+              <option value="very_likely">Very Likely</option>
+              <option value="nearly_certain">Nearly Certain</option>
+              <option value="certain">Certain</option>
+            </select>
+            <button id="btnFateRoll" class="btn btn-primary btn-xs">Ask Fate</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Quick Sparks &amp; Tables</span></div>
+          <div class="filter-bar">
+            <button class="btn btn-xs quick-oracle" data-table="meaning_pair" title="Action + Theme spark">Meaning</button>
+            <button class="btn btn-xs quick-oracle" data-table="action_pair" title="Two distinct Action verbs">Action</button>
+            <button class="btn btn-xs quick-oracle" data-table="description_pair" title="Two distinct Descriptor adjectives">Description</button>
+            <button class="btn btn-xs quick-oracle" data-table="action_description_pair" title="Action + Descriptor">Act + Desc</button>
+            <button class="btn btn-xs quick-oracle" data-table="4w_scene_seed" title="Who + What + Theme + Tone seed">4W Seed</button>
+            <button class="btn btn-xs quick-oracle" data-table="everyday_hiccup" data-sol-only="1" style="display:none;">Hiccup</button>
+            <button class="btn btn-xs quick-oracle" data-table="social_subtext" data-sol-only="1" style="display:none;">Subtext</button>
+            <button class="btn btn-xs quick-oracle" data-table="npc_offscreen_life" data-sol-only="1" style="display:none;">Off-Screen</button>
+            <button class="btn btn-xs quick-oracle" data-table="small_joy" data-sol-only="1" style="display:none;">Small Joy</button>
+          </div>
+          <div class="dock-row">
+            <select id="oracleTableSelect" style="flex:1;background:var(--surface-1);border:1px solid var(--border);border-radius:5px;padding:4px 6px;font-size:11.5px;"></select>
+            <button id="btnRollTable" class="btn btn-xs">Roll</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Dice Roller</span></div>
+          <div class="dock-row">
+            <input id="diceExpr" class="nudge-input" value="2d6" placeholder="2d20kh1 + 5, 4dF" />
+            <button id="btnRollDice" class="btn btn-xs btn-primary">Roll</button>
+          </div>
+          <div class="filter-bar">
+            <button class="btn btn-xs quick-dice" data-expr="1d20">1d20</button>
+            <button class="btn btn-xs quick-dice" data-expr="2d20kh1">Adv</button>
+            <button class="btn btn-xs quick-dice" data-expr="2d6">2d6</button>
+            <button class="btn btn-xs quick-dice" data-expr="4dF">4dF</button>
+            <button class="btn btn-xs quick-dice" data-expr="1d100">d100</button>
+          </div>
+        </div>
+
+        <details id="oracleConfigCard" class="card">
+          <summary class="card-title" style="cursor:pointer;list-style:none;">
+            <span>Procedure, Bundles &amp; Packs</span>
+            <span id="oraclePresetBadge" class="tag" style="font-size:10px;">Manual</span>
+          </summary>
+          <div id="oraclePresetsRow" class="preset-row" style="margin-top:8px;"></div>
+          <div id="oracleToggleChips" class="craft-chips" style="margin-top:6px;"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+            <span style="font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Theme Bundles</span>
+            <div style="display:flex;gap:4px;">
+              <button type="button" id="btnExportOraclePack" class="btn btn-xs btn-ghost" title="Export oracle tables as .oraclepack.json">Export</button>
+              <button type="button" id="btnImportOraclePackToggle" class="btn btn-xs btn-ghost" title="Import a drop-in .oraclepack.json bundle">Import Pack</button>
+            </div>
+          </div>
+          <div id="oracleBundleChips" class="craft-chips" style="margin-top:5px;"></div>
+          <div id="oraclePackIoBox" class="pack-io-box" style="margin-top:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <strong id="oraclePackIoTitle" style="font-size:11.5px;">Oracle Pack JSON</strong>
+              <div style="display:flex;gap:4px;">
+                <input id="oraclePackFileInput" type="file" accept=".json,.oraclepack.json" style="display:none;" />
+                <button type="button" id="btnOraclePackLoadFile" class="btn btn-xs" style="display:none;">Load File</button>
+                <button type="button" id="btnOraclePackCopy" class="btn btn-xs" style="display:none;">Copy</button>
+                <button type="button" id="btnOraclePackImportSubmit" class="btn btn-xs btn-primary" style="display:none;">Install Pack</button>
+                <button type="button" id="btnOraclePackIoClose" class="btn btn-xs btn-ghost">✕</button>
+              </div>
+            </div>
+            <textarea id="oraclePackIoText" class="input-text" rows="4" style="font-family:var(--mono);font-size:10.5px;" placeholder="Paste or load .oraclepack.json here..."></textarea>
+          </div>
+        </details>
+
+        <div class="section-label">Recent Rolls</div>
+        <div id="rollLog" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- Full-Pane Image Lightbox (Backdrops & Character Portraits) -->
+<div id="imageLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image Viewer">
+  <div class="lightbox-head">
+    <div class="lightbox-titles">
+      <div id="lbTitle" class="lightbox-title">Image</div>
+      <div id="lbSub" class="lightbox-sub"></div>
+    </div>
+    <span id="lbCounter" style="font-size:11px;color:rgba(235,240,248,0.68);font-variant-numeric:tabular-nums;"></span>
+    <button id="lbRegen" class="btn btn-xs" title="Regenerate this image" style="display:none;">↻ Regenerate</button>
+    <button id="lbClose" class="btn btn-xs btn-ghost" title="Close (Esc)" style="color:#fff;">✕</button>
+  </div>
+  <div id="lbStage" class="lightbox-stage">
+    <button id="lbPrev" class="lightbox-nav prev" title="Previous image (←)" style="display:none;">‹</button>
+    <div id="lbLoading" class="lightbox-loading">Loading image...</div>
+    <img id="lbImg" class="lightbox-img" alt="Expanded scene or character image" />
+    <button id="lbNext" class="lightbox-nav next" title="Next image (→)" style="display:none;">›</button>
+  </div>
+  <div id="lbThumbs" class="lightbox-foot" style="display:none;"></div>
+</div>
+
+<!-- Standalone Slide-Over Life-Sim Phone Drawer (#8) -->
+<div id="phoneDrawerOverlay" class="phone-overlay" role="dialog" aria-modal="true" aria-label="In-Game Phone">
+  <aside id="phoneDrawer" class="phone-drawer">
+    <div class="phone-head">
+      <div class="phone-head-left">
+        <span class="phone-head-title">📱 Phone <span id="phoneGmPill" class="phone-pill flag-today" style="display:none;">GM Reveal</span></span>
+        <span id="phoneClock" class="phone-clock"></span>
+      </div>
+      <button type="button" id="btnClosePhone" class="btn btn-xs btn-ghost" title="Close Phone (Esc)">✕</button>
+    </div>
+    <div class="phone-tabs" role="tablist" aria-label="Phone Apps">
+      <button type="button" class="phone-tab active" data-phone-tab="contacts" role="tab" aria-selected="true">Contacts <span id="phoneTabContactsCount" class="phone-tab-count">0</span></button>
+      <!-- Messages (#9) -->
+      <button type="button" class="phone-tab" data-phone-tab="messages" role="tab" aria-selected="false">Messages <span id="phoneTabTextsBadge" class="phone-tab-count is-unread" style="display:none;">0</span></button>
+      <button type="button" class="phone-tab" data-phone-tab="bank" role="tab" aria-selected="false">Bank <span id="phoneTabBankBadge" class="phone-tab-count is-danger" style="display:none;">0</span></button>
+      <button type="button" class="phone-tab" data-phone-tab="calendar" role="tab" aria-selected="false">Calendar <span id="phoneTabCalCount" class="phone-tab-count">0</span></button>
+      <!-- Social Feed (#10) -->
+      <button type="button" class="phone-tab" data-phone-tab="feed" role="tab" aria-selected="false">Feed <span id="phoneTabFeedBadge" class="phone-tab-count is-feed-unread" style="display:none;"><span class="phone-feed-dot"></span><span id="phoneTabFeedCount">0</span></span></button>
+    </div>
+    <div id="phoneBody" class="phone-body"></div>
+  </aside>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/*__MCP_EXT_APPS_SDK__*/
+</script>
+<script>

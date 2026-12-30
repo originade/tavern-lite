@@ -1,0 +1,171 @@
+name: theme-scenes
+label: Scenes & Sensory
+bundle: true
+default_enabled: true
+priority: 0
+license: MIT
+description: Era-agnostic room atmosphere, sensory details, physical props, and plot twists (2-word sparks).
+tables:
+  scene_atmosphere:
+    description: Mood, air, and lighting feel of a scene (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Airless
+      - Awkward
+      - Brisk
+      - Buoyant
+      - Charged
+      - Cluttered
+      - Cold
+      - Cozy
+      - Crisp
+      - Dim
+      - Drowsy
+      - Festive
+      - Flickering
+      - Formal
+      - Fragile
+      - Frantic
+      - Frosty
+      - Gloomy
+      - Golden
+      - Guarded
+      - Hazy
+      - Heavy
+      - Hushed
+      - Intimate
+      - Lively
+      - Lonely
+      - Muted
+      - Peaceful
+      - Restless
+      - Shadowed
+      - Silent
+      - Smoke-Hazed
+      - Somber
+      - Stale
+      - Storm-Lit
+      - Tense
+
+  sensory_detail:
+    description: Timeless scents, textures, and ambient traces suitable for any century (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Ash
+      - Beeswax
+      - Brine
+      - Candle-Smoke
+      - Cedar
+      - Chalk
+      - Charcoal
+      - Citrus
+      - Clay
+      - Clove
+      - Cold-Iron
+      - Copper
+      - Damp-Stone
+      - Damp-Wool
+      - Dust
+      - Fresh-Bread
+      - Fur
+      - Garlic
+      - Glass
+      - Grease
+      - Herbs
+      - Honey
+      - Incense
+      - Ink
+      - Leather
+      - Linen
+      - Mint
+      - Mold
+      - Oil
+      - Old-Paper
+      - Pine
+      - Rainwater
+      - Rust
+      - Salt-Air
+      - Sawdust
+      - Woodsmoke
+
+  curious_object:
+    description: Era-agnostic personal items and props (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Bell
+      - Blade
+      - Book
+      - Bottle
+      - Box
+      - Bracelet
+      - Brooch
+      - Candle
+      - Chain
+      - Cloak
+      - Coin
+      - Compass
+      - Cup
+      - Dice
+      - Flask
+      - Glove
+      - Handkerchief
+      - Journal
+      - Key
+      - Lantern
+      - Ledger
+      - Letter
+      - Lockbox
+      - Locket
+      - Map
+      - Mask
+      - Mirror
+      - Pouch
+      - Ring
+      - Rope
+      - Satchel
+      - Scarf
+      - Seal
+      - Token
+      - Vial
+      - Whistle
+
+  plot_twist:
+    description: Dramatic complications and reveals (rolls 2 distinct words).
+    pair: true
+    entries:
+      - Accomplice
+      - Alibi-Fails
+      - Ambush
+      - Bait
+      - Blackmail
+      - Bribe
+      - Broken-Truce
+      - Coincidence
+      - Counterfeit
+      - Cover-Up
+      - Crossroads
+      - Debt-Called
+      - Decoy
+      - Disguise
+      - Double-Cross
+      - Drop-Off
+      - Eavesdropper
+      - False-Name
+      - False-Trail
+      - Favor-Owed
+      - Forgery
+      - Hidden-Link
+      - Hidden-Passage
+      - Impostor
+      - Leak
+      - Lockout
+      - Lost-Prize
+      - Misunderstanding
+      - Missing-Page
+      - Old-History
+      - Overheard
+      - Rival-Arrives
+      - Sabotage
+      - Secret-Pact
+      - Trap
+      - Uninvited-Guest

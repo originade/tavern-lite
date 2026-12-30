@@ -1,0 +1,13 @@
+# Obsidian workspace & cache
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+
+# Tavern-lite local search index (rebuilt automatically)
+.tavern-index.sqlite
+.tavern-index.sqlite-shm
+.tavern-index.sqlite-wal
+
+# OS clutter
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+name: Tavern Core
+slug: tavern-core
+author: originade
+attribution: "Adapted from the Freaky Frankenstein preset collection by u/dptgreg (https://freaky-frankenstein.notion.site/The-Freaky-Frankenstein-Archive-429ae961ae68809089eed337aa20425e)."
+version: "1.0.0"
+kind: base
+default_enabled: true
+default_style: slice-of-life-default
+description: "Default modular craft pack: closed-world epistemics, NPC agency, dialogue idiolects, anti-parrot, 3-turn dedup, cliché swaps, anti-slop prose, plus opt-in Realism & Freaky adult modules (off by default)."

@@ -1,0 +1,21 @@
+name: pbta-narrative
+display_name: PbtA / Narrative (2d6)
+description: Powered by the Apocalypse style 2d6 + stat resolution with Strong Hit (10+), Weak Hit (7-9), and Miss (6-).
+dice_formula: 2d6
+tiers:
+  - { min: 10, label: "Strong Hit", guidance: "Full success — you get what you wanted cleanly." }
+  - { min: 7,  label: "Weak Hit", guidance: "Success with a cost, hard choice, or complication." }
+  - { min: -99, label: "Miss", guidance: "Things go sideways — GM makes a move or escalates a thread." }
+default_stats:
+  cool: 1
+  hard: 0
+  hot: 1
+  sharp: 0
+  weird: -1
+default_tracks:
+  harm: { current: 0, max: 6 }
+  stress: { current: 0, max: 6 }
+  luck: { current: 3, max: 3 }
+procedures:
+  - Roll `2d6 + stat`. Advantage = `3d6kh2`, Disadvantage = `3d6kl2`.
+  - Advance progress clocks on Weak Hits and Misses to keep tension moving.

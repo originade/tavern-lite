@@ -1,0 +1,20 @@
+name: slice-of-life-lite
+display_name: Slice of Life (Lite)
+description: Zero-crunch narrative sheet for Slice-of-Life RP — tracks energy, social battery, composure, everyday resources, and light 2d6 vibe checks.
+dice_formula: 2d6
+tiers:
+  - { min: 10, label: "Smooth Success", guidance: "Goes better than expected; warm or effortless outcome." }
+  - { min: 7,  label: "Mixed / Subtle Friction", guidance: "Works out, with a minor snag, awkward beat, or trade-off." }
+  - { min: -99, label: "Complication", guidance: "Doesn't land as planned; creates an organic social or practical twist." }
+default_stats:
+  charm: 1
+  empathy: 1
+  composure: 0
+  resourcefulness: 0
+default_tracks:
+  energy: { current: 5, max: 5 }
+  social_battery: { current: 5, max: 5 }
+  stress: { current: 0, max: 6 }
+procedures:
+  - Use checks sparingly — only when an everyday outcome is genuinely uncertain or emotionally charged.
+  - Pair with Mythic Fate checks and `slice-of-life-friction` tables for organic pacing.

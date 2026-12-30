@@ -1,0 +1,57 @@
+name: slice-of-life-friction
+label: Modern Slice of Life
+bundle: true
+default_enabled: false
+priority: 0
+license: MIT
+description: Opt-in modern everyday snags, conversational subtext, off-screen routines, and small joys.
+tables:
+  everyday_hiccup:
+    description: Low-stakes realistic snags that add texture and force micro-decisions.
+    entries:
+      - A sudden change in weather catches someone unprepared
+      - A phone notification or call interrupts at a mildly inconvenient moment
+      - Something small is missing, forgotten, or left behind
+      - The place is unexpectedly crowded, noisy, or closed early
+      - A miscommunication about time, plans, or who was bringing what
+      - Someone spills, drops, or breaks a minor everyday item
+      - A mutual acquaintance spots them and drops by unannounced
+      - Transit, parking, or a delivery runs noticeably late
+      - Someone is running on too little sleep or skipped a meal and it shows
+      - A minor errand suddenly takes twice as long as expected
+
+  social_subtext:
+    description: Hidden emotional texture or friction beneath an ordinary conversation.
+    entries:
+      - They agree on the surface, but their posture says they're reluctant
+      - They're fishing for reassurance without wanting to ask outright
+      - They're mildly annoyed about something minor from earlier today
+      - They change the subject a beat too quickly when a topic comes up
+      - They're trying to tell a small white lie to avoid being a burden
+      - They're quietly proud of something and hoping someone notices
+      - They're distracted by an upcoming obligation they haven't prepared for
+      - They misinterpret a casual remark as slightly sharper than intended
+      - They're unusually candid—a momentary drop of their usual guard
+      - They remember a tiny detail the PC mentioned ages ago
+
+  npc_offscreen_life:
+    description: What an NPC was dealing with just before the scene (gives them independent momentum).
+    entries:
+      - Just got off a draining call with family or a difficult coworker
+      - Found a small unexpected win—good news, a bargain, or finished a nagging chore
+      - Is quietly debating a life change (job, apartment, hobby, relationship)
+      - Has a minor physical annoyance (headache, sore feet, new shoes, mild cold)
+      - Ran into someone from their past earlier in the day
+      - Is behind on a personal project or promise and feeling guilty
+      - Bought or made something small and is looking for an excuse to share it
+      - Overheard neighborhood or workplace gossip they're itching to unpack
+
+  small_joy:
+    description: Grounded, cozy Slice-of-Life moments that keep tone human and warm.
+    entries:
+      - A stray cat, neighborhood dog, or local regular makes a charming cameo
+      - An unexpectedly great song plays in the background
+      - Golden-hour light, fresh rain smell, or crisp air shifts the whole mood
+      - Someone brings an unplanned treat, coffee, or leftover food
+      - A shared inside joke or tiny synchronous moment lands effortlessly
+      - A surprisingly peaceful pocket of quiet in an otherwise busy day
