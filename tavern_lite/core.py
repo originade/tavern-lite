@@ -286,10 +286,13 @@ def update_chat_preferences(
     return get_chat_preferences()
 
 
+_LOOPBACK_LS_RE = re.compile(r"^(?:localhost|127\.0\.0\.1|\[::1\]):\d{1,5}$", re.IGNORECASE)
+
+
 def _call_conversation_service(method: str, payload: dict[str, Any], timeout: float = 1.5) -> dict[str, Any] | None:
     ls_addr = os.environ.get("ANTIGRAVITY_LS_ADDRESS", "").strip()
     csrf = os.environ.get("ANTIGRAVITY_CSRF_TOKEN", "").strip()
-    if not ls_addr or not csrf:
+    if not ls_addr or not csrf or not _LOOPBACK_LS_RE.fullmatch(ls_addr):
         return None
     url = f"http://{ls_addr}/product.v1.ConversationService/{method}"
     req = urllib.request.Request(

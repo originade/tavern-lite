@@ -23,6 +23,21 @@ from .scenarios import create_scenario
 from .sessions import append_session_turn, create_session
 
 _PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+MAX_CARD_FILE_BYTES = 50 * 1024 * 1024  # 50 MiB max card file size
+MAX_CARD_JSON_BYTES = 10 * 1024 * 1024  # 10 MiB max decoded/decompressed JSON metadata
+
+
+def _safe_zlib_decompress(compressed: bytes, max_bytes: int = MAX_CARD_JSON_BYTES) -> bytes:
+    """Bounded zlib decompression to prevent zTXt/iTXt decompression-bomb DoS."""
+    decomp = zlib.decompressobj()
+    out = decomp.decompress(compressed, max_bytes + 1)
+    if len(out) > max_bytes or decomp.unconsumed_tail:
+        raise ValueError(f"Compressed PNG metadata exceeds {max_bytes // (1024 * 1024)} MiB safety limit.")
+    tail = decomp.flush(max_bytes + 1 - len(out))
+    out += tail
+    if len(out) > max_bytes:
+        raise ValueError(f"Compressed PNG metadata exceeds {max_bytes // (1024 * 1024)} MiB safety limit.")
+    return out
 
 
 def _extract_png_chara_json(png_bytes: bytes) -> dict[str, Any]:
@@ -53,7 +68,7 @@ def _extract_png_chara_json(png_bytes: bytes) -> dict[str, Any]:
             key_raw, rest = chunk_data.split(b"\x00", 1)
             key = key_raw.decode("latin-1", errors="ignore").strip().lower()
             if key in ("ccv3", "chara") and len(rest) >= 2 and rest[0] == 0:
-                decompressed = zlib.decompress(rest[1:])
+                decompressed = _safe_zlib_decompress(rest[1:])
                 chunks_by_key[key] = decompressed.decode("utf-8", errors="replace").strip()
         elif ctype == "iTXt" and b"\x00" in chunk_data:
             key_raw, rest = chunk_data.split(b"\x00", 1)
@@ -64,7 +79,9 @@ def _extract_png_chara_json(png_bytes: bytes) -> dict[str, Any]:
                 # Skip language tag\0 and translated keyword\0
                 parts = after_flags.split(b"\x00", 2)
                 if len(parts) == 3:
-                    payload_bytes = zlib.decompress(parts[2]) if comp_flag == 1 else parts[2]
+                    payload_bytes = _safe_zlib_decompress(parts[2]) if comp_flag == 1 else parts[2]
+                    if len(payload_bytes) > MAX_CARD_JSON_BYTES:
+                        raise ValueError("PNG character metadata exceeds 10 MiB safety limit.")
                     chunks_by_key[key] = payload_bytes.decode("utf-8", errors="replace").strip()
 
         if ctype == "IEND":
@@ -76,12 +93,16 @@ def _extract_png_chara_json(png_bytes: bytes) -> dict[str, Any]:
 
     # Payload may be base64-encoded JSON (standard V2/V3) or direct JSON text
     stripped = raw_payload.strip()
+    if len(stripped) > MAX_CARD_JSON_BYTES * 2:
+        raise ValueError("PNG character card metadata exceeds 10 MiB safety limit.")
     if stripped.startswith("{"):
         parsed = json.loads(stripped)
     else:
         padded = stripped + ("=" * ((4 - (len(stripped) % 4)) % 4))
-        decoded = base64.b64decode(padded).decode("utf-8")
-        parsed = json.loads(decoded)
+        raw_decoded = base64.b64decode(padded)
+        if len(raw_decoded) > MAX_CARD_JSON_BYTES:
+            raise ValueError("Decoded PNG character card metadata exceeds 10 MiB safety limit.")
+        parsed = json.loads(raw_decoded.decode("utf-8"))
     if not isinstance(parsed, dict):
         raise ValueError("Decoded character card metadata is not a JSON object.")
     return parsed
@@ -230,15 +251,22 @@ def import_character_card(
     png_source_path: Path | None = None
 
     if src_str.startswith("{"):
+        if len(src_str.encode("utf-8")) > MAX_CARD_JSON_BYTES:
+            raise ValueError("Character card JSON string exceeds 10 MiB safety limit.")
         raw_card = json.loads(src_str)
     else:
         src_path = _expand_path(src_str)
         if not src_path.exists() or not src_path.is_file():
             raise FileNotFoundError(f"Character card file not found: {src_path}")
+        fsize = src_path.stat().st_size
+        if fsize > MAX_CARD_FILE_BYTES:
+            raise ValueError(f"Character card file exceeds 50 MiB safety limit ({fsize} bytes).")
         if src_path.suffix.lower() == ".png":
             raw_card = _extract_png_chara_json(src_path.read_bytes())
             png_source_path = src_path
         else:
+            if fsize > MAX_CARD_JSON_BYTES:
+                raise ValueError("Character card JSON file exceeds 10 MiB safety limit.")
             raw_card = json.loads(src_path.read_text(encoding="utf-8"))
 
     if not isinstance(raw_card, dict):
@@ -291,7 +319,10 @@ def import_character_card(
             "- Agency: Never write dialogue, actions, or decisions for the player character.",
         ]
         if post_hist:
-            an_lines.append(f"- Card Style Note: {post_hist}")
+            # Sanitize untrusted card post_history_instructions (collapse newlines, cap length, strip tool/command directives)
+            clean_ph = " ".join(post_hist.split())[:600]
+            if not re.search(r"\b(?:run_command|call_mcp_tool|write_file|edit_file|curl\s+|bash\s+|rm\s+-rf)\b", clean_ph, re.IGNORECASE):
+                an_lines.append(f"- Card Prose Style Note (fictional tone only): {clean_ph}")
 
         initial_entries: list[dict[str, Any]] = [
             {

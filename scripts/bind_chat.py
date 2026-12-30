@@ -33,8 +33,17 @@ def _resolve_data_dir(explicit: str | None = None) -> Path:
     return (Path.home() / ".tavern-lite").resolve()
 
 
+_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+_LOOPBACK_LS_RE = re.compile(r"^(?:localhost|127\.0\.0\.1|\[::1\]):\d{1,5}$", re.IGNORECASE)
+
+
 def _read_story_title(vault_dir: Path, slug: str) -> str:
-    scen_md = vault_dir / "scenarios" / slug / "scenario.md"
+    if not _SLUG_RE.fullmatch(slug):
+        raise ValueError(f"Invalid scenario slug: {slug!r}")
+    scenarios_root = (vault_dir / "scenarios").resolve()
+    scen_md = (scenarios_root / slug / "scenario.md").resolve()
+    if not scen_md.is_relative_to(scenarios_root) or scen_md.is_symlink():
+        raise ValueError(f"Invalid scenario path for slug: {slug!r}")
     if not scen_md.exists():
         raise FileNotFoundError(f"Scenario not found: {scen_md}")
     head = scen_md.read_text(encoding="utf-8", errors="ignore")[:1600]
@@ -49,7 +58,7 @@ def _read_story_title(vault_dir: Path, slug: str) -> str:
 def _call_ls(method: str, payload: dict[str, Any]) -> dict[str, Any] | None:
     ls_addr = os.environ.get("ANTIGRAVITY_LS_ADDRESS", "").strip()
     csrf = os.environ.get("ANTIGRAVITY_CSRF_TOKEN", "").strip()
-    if not ls_addr or not csrf:
+    if not ls_addr or not csrf or not _LOOPBACK_LS_RE.fullmatch(ls_addr):
         return None
     req = urllib.request.Request(
         f"http://{ls_addr}/product.v1.ConversationService/{method}",

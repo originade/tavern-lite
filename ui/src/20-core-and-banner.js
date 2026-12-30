@@ -122,6 +122,8 @@
   function isValidCssColor(val) {
     const s = String(val || '').trim();
     if (!s) return false;
+    // Strict character allowlist: blocks quotes, semicolons, angle brackets, backslashes, and CSS url()/expression()
+    if (!/^[#a-zA-Z0-9(),.% -]{1,48}$/.test(s) || /\b(?:url|expression|var)\s*\(/i.test(s)) return false;
     if (/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(s)) return true;
     try {
       if (typeof CSS !== 'undefined' && typeof CSS.supports === 'function') {

@@ -155,7 +155,7 @@ def _track_main_chat_context(payload: dict[str, Any]) -> None:
         if story_title and (is_explicit_bind or bool(cfg.get("auto_rename_chat", True))):
             ls_addr = os.environ.get("ANTIGRAVITY_LS_ADDRESS", "").strip()
             csrf = os.environ.get("ANTIGRAVITY_CSRF_TOKEN", "").strip()
-            if ls_addr and csrf:
+            if ls_addr and csrf and re.fullmatch(r"(?:localhost|127\.0\.0\.1|\[::1\]):\d{1,5}", ls_addr, re.IGNORECASE):
                 req = urllib.request.Request(
                     f"http://{ls_addr}/product.v1.ConversationService/UpdateConversation",
                     data=json.dumps({"conversationId": full_cid, "annotations": {"title": story_title}}).encode("utf-8"),

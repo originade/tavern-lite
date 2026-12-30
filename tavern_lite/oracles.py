@@ -1108,6 +1108,9 @@ def export_oracle_pack(
     }
 
 
+MAX_PACK_JSON_BYTES = 10 * 1024 * 1024
+
+
 @mcp.tool()
 def import_oracle_pack(
     pack_json: str,
@@ -1120,7 +1123,12 @@ def import_oracle_pack(
     raw = pack_json.strip()
     # Allow passing a file path to a local .oraclepack.json file directly
     if raw and not raw.startswith("{") and Path(raw).expanduser().is_file():
-        raw = Path(raw).expanduser().read_text(encoding="utf-8")
+        p_file = Path(raw).expanduser()
+        if p_file.stat().st_size > MAX_PACK_JSON_BYTES:
+            raise ValueError("Oracle pack file exceeds 10 MiB safety limit.")
+        raw = p_file.read_text(encoding="utf-8")
+    if len(raw.encode("utf-8")) > MAX_PACK_JSON_BYTES:
+        raise ValueError("Oracle pack payload exceeds 10 MiB safety limit.")
     try:
         parsed = json.loads(raw)
     except json.JSONDecodeError as exc:

@@ -606,8 +606,11 @@ def get_scenario_overview(scenario: str, vault_path: str | None = None) -> dict[
         d = sdir / sub
         if not d.exists():
             return []
+        sdir_res = sdir.resolve()
         items = []
         for p in sorted(d.glob("*.md")):
+            if not p.resolve().is_relative_to(sdir_res):
+                continue
             raw = p.read_text(encoding="utf-8")
             efm, body = _split_frontmatter(raw)
             entry: dict[str, Any] = {

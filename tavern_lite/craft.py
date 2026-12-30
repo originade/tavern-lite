@@ -530,6 +530,9 @@ def export_craft_pack(
     }
 
 
+MAX_CRAFT_PACK_BYTES = 10 * 1024 * 1024
+
+
 @mcp.tool()
 def import_craft_pack(
     pack_json: str | dict[str, Any],
@@ -538,7 +541,12 @@ def import_craft_pack(
 ) -> dict[str, Any]:
     """Import a portable .tavernpack.json string or object into _styles/packs/<slug>/."""
     root = _vault(vault_path)
-    data = json.loads(pack_json) if isinstance(pack_json, str) else pack_json
+    if isinstance(pack_json, str):
+        if len(pack_json.encode("utf-8")) > MAX_CRAFT_PACK_BYTES:
+            raise ValueError("Craft pack JSON exceeds 10 MiB safety limit.")
+        data = json.loads(pack_json)
+    else:
+        data = pack_json
     if not isinstance(data, dict):
         raise ValueError("Craft pack payload must be a JSON object.")
 

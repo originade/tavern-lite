@@ -24,11 +24,14 @@ from .core import (
 
 def _load_lore_entries(sdir: Path) -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
+    sdir_res = sdir.resolve()
     for cat in ("cast", "lore", "threads", "chronicle"):
         d = sdir / cat
         if not d.exists():
             continue
         for p in sorted(d.glob("*.md")):
+            if not p.resolve().is_relative_to(sdir_res):
+                continue
             if cat == "chronicle" and p.name.lower() == "story-so-far.md":
                 continue
             raw = p.read_text(encoding="utf-8")
@@ -405,8 +408,11 @@ def get_entry(
                     break
     if not found:
         raise ValueError(f"Entry not found in scenario {sdir.name!r}: {path_or_name}")
+    found_res = found.resolve()
+    if not found_res.is_relative_to(sdir.resolve()):
+        raise ValueError("Invalid entry path (symlink outside scenario directory).")
 
-    raw = found.read_text(encoding="utf-8")
+    raw = found_res.read_text(encoding="utf-8")
     fm, body = _split_frontmatter(raw)
     has_secrets = bool(_extract_gm_secrets(body))
     display_body = body.strip() if include_gm_secrets else _strip_gm_secrets(body)
