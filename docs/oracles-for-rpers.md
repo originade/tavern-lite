@@ -17,6 +17,11 @@ An **Oracle** fixes both problems **without turning your story into a math-heavy
 
 You stay in complete control: **you** decide *when* (or *if*) an oracle is rolled.
 
+> **Huge Thanks to Tana Pigeon & Word Mill Games (*Mythic GME 2e*):**
+> Tavern-Lite's oracle workflow — `1d100` Yes/No Fate checks with doubles events, dynamic Chaos Factor (`1–9`), opening Scene Checks, and two-word Meaning sparks — is directly inspired by **Tana Pigeon's *Mythic Game Master Emulator Second Edition***, published by **[Word Mill Games](https://www.wordmillgames.com)**. Huge thanks to Tana Pigeon for pioneering modern solo-RPG oracle play and for Word Mill Games' generous [CC BY-NC 4.0 community licensing policy](https://www.wordmillgames.com/license.html).
+>
+> *(Tavern-Lite's built-in MIT tables are original universal word lists; if you want the classic Mythic GME 2e tables, grab the free drop-in **[Mythic GME 2e Oracle Pack](https://github.com/originade/tavern-mythic-2e-pack)** — and if you enjoy oracle-driven RP, we strongly recommend picking up the full *Mythic Game Master Emulator Second Edition* book from [wordmillgames.com](https://www.wordmillgames.com)!)*
+
 ---
 
 ## The 3 Core Oracle Tools, Explained with RP Examples

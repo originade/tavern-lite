@@ -30,6 +30,10 @@ tables:
 
 ## Drop-In Replacement Packs (`.oraclepack.json`)
 
-Want to swap in an external oracle pack (such as a community `.oraclepack.json` bundle) or export your own custom tables to share?
+Want to swap in an external oracle pack — such as the free CC BY-NC 4.0 **[Mythic GME 2e Oracle Pack](https://github.com/originade/tavern-mythic-2e-pack)** — or export your own custom tables to share?
 - Use **Import / Export** inside the **Oracles** drawer in the Side Pane HUD (or call `import_oracle_pack` / `export_oracle_pack` in chat).
 - Any pack with `priority: 10` automatically overrides default core table names (`action_pair`, `description_pair`, `event_focus`, `scene_adjustment`) with zero extra configuration.
+
+## Attribution & Inspiration
+
+Special thanks to **Tana Pigeon** and **[Word Mill Games](https://www.wordmillgames.com)** (*Mythic Game Master Emulator Second Edition*) for pioneering the Fate Chart, Chaos Factor, Scene Check, and two-word Meaning-spark framework that inspired Tavern-Lite's oracle engine, and for their generous [CC BY-NC 4.0 community licensing policy](https://www.wordmillgames.com/license.html).

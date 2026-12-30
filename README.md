@@ -151,8 +151,8 @@ Tavern-Lite ships with an optional **Life-Sim Expansion** that stays **100% unlo
 
 ## Credits & Attribution
 
+- **Oracle System Inspiration (*Mythic GME 2e*):** Huge thanks to **Tana Pigeon** and **[Word Mill Games](https://www.wordmillgames.com)** for *Mythic Game Master Emulator Second Edition*, the foundational solo-RPG oracle framework that inspired Tavern-Lite's Fate Check, Chaos Factor, Scene Check, and two-word Meaning-spark design — and for their generous [CC BY-NC 4.0 community licensing policy](https://www.wordmillgames.com/license.html). *(Tavern-Lite ships with original MIT universal word lists; the official Mythic 2e tables are available separately in the free CC BY-NC 4.0 **[Mythic GME 2e Oracle Pack](https://github.com/originade/tavern-mythic-2e-pack)**).*
 - **Craft Pack Modules (`tavern-core`):** Core prose/epistemic modules and opt-in adult modules (`realism-mode`, `freaky-mode`) adapted from the **Freaky Frankenstein** preset collection by **`u/dptgreg`** ([The Freaky Frankenstein Archive](https://freaky-frankenstein.notion.site/The-Freaky-Frankenstein-Archive-429ae961ae68809089eed337aa20425e)).
-- **Optional Drop-In Oracle Packs:** Compatible with external `.oraclepack.json` bundles, including the standalone CC BY-NC 4.0 **[Mythic GME 2e Oracle Pack](https://github.com/originade/tavern-mythic-2e-pack)** under Word Mill Games' non-commercial fan policy.
 
 ## License
 
