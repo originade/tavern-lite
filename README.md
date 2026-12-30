@@ -1,3 +1,5 @@
+![Tavern-Lite — Modular Roleplay & Solo-RPG Engine for Google Antigravity](docs/images/banner.jpg)
+
 # Tavern-Lite
 
 A modular, Markdown-native roleplay and solo-RPG engine for **Antigravity** — featuring an interactive Side Pane HUD, keyword-triggered lorebooks, an isolated per-scene Narrator with 1-call prefix caching, shareable Craft Packs, and opt-in continuity, oracle, and ruleset modules.

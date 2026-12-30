@@ -9,7 +9,7 @@
   },
   "homepage": "https://github.com/originade/tavern-lite",
   "repository": "https://github.com/originade/tavern-lite",
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Start a new roleplay story and open the Tavern-Lite HUD",
     "Import a SillyTavern character card (.png or .json) into a playable scenario",
